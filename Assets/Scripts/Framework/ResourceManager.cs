@@ -72,10 +72,30 @@ public class ResourceManager : MonoBehaviour
         }
     }
 
+    
     private void LoadAsset(string assetName, Action<Object> callback = null)
     {
-        
+        if(AppConst.GameMode == GameMode.EditorMode)
+        {
+            EditorLoadAsset(assetName, callback);
+        }
+
         StartCoroutine(LoadBundleAsync(assetName, callback));
+    }
+
+    /// <summary>
+    /// ±à¼­Æ÷¼ÓÔØ×ÊÔ´
+    /// </summary>
+    /// <param name="assetName"></param>
+    /// <param name="callback"></param>
+    private void EditorLoadAsset(string assetName, Action<Object> callback = null)
+    {
+        Object obj = UnityEditor.AssetDatabase.LoadAssetAtPath<Object>(assetName);
+        if(obj == null)
+        {
+            Debug.Log($"{obj}does not exist!");
+        }
+        callback?.Invoke(obj);
     }
 
     public void LoadUI(string assetName, Action<Object> callback = null)

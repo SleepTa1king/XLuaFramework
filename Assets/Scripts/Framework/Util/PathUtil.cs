@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class PathUtil
 {
+
+    /// <summary>
+    /// 根目录
+    /// </summary>
+    public static readonly string AssetPath = Application.dataPath;
+
     /// <summary>
     /// 需要打bundle的目录
     /// </summary>
@@ -15,17 +21,32 @@ public class PathUtil
     public static readonly string BundleOutPath = Application.streamingAssetsPath;
 
     /// <summary>
+    /// 只读目录
+    /// </summary>
+    public static readonly string ReadPath = Application.streamingAssetsPath;
+
+    /// <summary>
+    /// 可读写目录
+    /// </summary>
+    public static readonly string ReadWritePath = Application.persistentDataPath;
+
+
+    /// <summary>
     /// bundle资源路径
     /// </summary>
     public static  string BundleResourcePath
     {
-        get { return Application.streamingAssetsPath; }
+        get 
+        { 
+            if(AppConst.GameMode == GameMode.UpdateMode)
+            {
+                return Application.persistentDataPath;
+            }
+            return Application.streamingAssetsPath; 
+        }
     }
 
-    /// <summary>
-    /// 根目录
-    /// </summary>
-    public static readonly string AssetPath = Application.dataPath;
+  
 
     /// <summary>
     /// 获取Unity相对路径
