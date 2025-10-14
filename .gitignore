@@ -1,0 +1,34 @@
+# Unity Generated Files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/Assets/AssetStoreTools/
+/Assets/StreamingAssets/
+ 
+# Rider & Visual Studio Files
+*.unityproj
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.pidb
+*.suo
+*.sln.docstates
+*.VSV.suo
+ 
+# Mac/OSX Files
+.DS_Store
+ 
+# Log Files
+*.log
+ 
+# Package Manager
+/Packages/manifest.json
+/Packages/packages-lock.json
+ 
+# Important: The following files *must* be included to track scene and prefab changes efficiently
+# DO NOT IGNORE:
+# /Assets/
+# /ProjectSettings/
