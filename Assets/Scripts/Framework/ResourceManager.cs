@@ -72,15 +72,46 @@ public class ResourceManager : MonoBehaviour
         }
     }
 
-    public void LoadAsset(string assetName, Action<Object> callback = null)
+    private void LoadAsset(string assetName, Action<Object> callback = null)
     {
-        ParseVersionFile();
+        
         StartCoroutine(LoadBundleAsync(assetName, callback));
+    }
+
+    public void LoadUI(string assetName, Action<Object> callback = null)
+    {
+        LoadAsset(PathUtil.GetUIPath(assetName), callback);
+
+    }
+
+    public void LoadSound(string assetName, Action<Object> callback = null)
+    {
+        LoadAsset(PathUtil.GetSoundPath(assetName), callback);
+
+    }
+
+    public void LoadMusic(string assetName, Action<Object> callback = null)
+    {
+        LoadAsset(PathUtil.GetMusicPath(assetName), callback);
+
+    }
+
+    public void LoadSprite(string assetName, Action<Object> callback = null)
+    {
+        LoadAsset(PathUtil.GetSpritePath(assetName), callback);
+
+    }
+
+    public void LoadScene(string assetName, Action<Object> callback = null)
+    {
+        LoadAsset(PathUtil.GetScenePath(assetName), callback);
+
     }
 
     public void Start()
     {
-        LoadAsset("Assets/BuildResources/UI/Prefab/TestUI.prefab",OnComplete);
+        ParseVersionFile();
+        LoadUI("TestUI",OnComplete);
     }
     private void OnComplete(Object obj)
     {

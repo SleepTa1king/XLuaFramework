@@ -49,4 +49,40 @@ public class PathUtil
         }
         return path.Trim().Replace("\\", "/");
     }
+
+    public static string GetLuaPath(string name)
+    {
+        return string.Format($"Assets/BuildResources/LuaScripts/{name}.bytes");
+    }
+
+    public static string GetUIPath(string name)
+    {
+        return string.Format($"Assets/BuildResources/UI/Prefab/{name}.prefab");
+    }
+
+    public static string GetMusicPath(string name)
+    {
+        return string.Format($"Assets/BuildResources/Audio/Music/{name}");
+    }
+
+    public static string GetSoundPath(string name)
+    {
+        return string.Format($"Assets/BuildResources/Audio/Sound/{name}");
+    }
+
+    public static string GetEffectPath(string name)
+    {
+        return string.Format($"Assets/BuildResources/Effect/Prefab/{name}.prefab");
+    }
+
+    public static string GetSpritePath(string name)
+    {
+        return string.Format($"Assets/BuildResources/Sprites/{name}");
+    }
+
+    public static string GetScenePath(string name)
+    {
+        return string.Format($"Assets/BuildResources/Scene/{name}.Unity");
+    }
+
 }
