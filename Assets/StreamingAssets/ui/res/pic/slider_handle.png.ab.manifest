@@ -1,0 +1,21 @@
+ManifestFileVersion: 0
+UnityVersion: 2023.2.20f1
+CRC: 2703412505
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b4794547c99034241d72a2df15419e8a
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 5527383dc91eba37123fc67ad6efaa19
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: a71b1f972f58ee2d5c122deb06cfcac0
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/BuildResources/UI/Res/pic/slider_handle.png
+Dependencies: []

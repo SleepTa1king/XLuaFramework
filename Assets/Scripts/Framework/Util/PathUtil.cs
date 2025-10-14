@@ -15,6 +15,14 @@ public class PathUtil
     public static readonly string BundleOutPath = Application.streamingAssetsPath;
 
     /// <summary>
+    /// bundle资源路径
+    /// </summary>
+    public static  string BundleResourcePath
+    {
+        get { return Application.streamingAssetsPath; }
+    }
+
+    /// <summary>
     /// 根目录
     /// </summary>
     public static readonly string AssetPath = Application.dataPath;
