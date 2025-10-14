@@ -41,7 +41,7 @@ public class BuildTool : Editor
             AssetBundleBuild assetBundle = new AssetBundleBuild();
 
             string fileName = PathUtil.GetStandardPath(files[i]);
-            Debug.Log("file:" + fileName);
+            Debug.Log($"file:{fileName}" );
 
             string assetName = PathUtil.GetUnityPath(fileName);
             assetBundle.assetNames = new string[] { assetName };
