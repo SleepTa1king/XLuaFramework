@@ -1,0 +1,31 @@
+ManifestFileVersion: 0
+UnityVersion: 2023.2.20f1
+CRC: 3942652814
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: ui/prefab/testui.prefab.ab
+      Dependencies:
+        Dependency_0: ui/res/pic/background.png.ab
+        Dependency_1: ui/res/pic/button_150.png.ab
+    Info_1:
+      Name: ui/res/pic/background.png.ab
+      Dependencies: {}
+    Info_2:
+      Name: ui/res/pic/button_150.png.ab
+      Dependencies: {}
+    Info_3:
+      Name: ui/res/pic/radio_100.png.ab
+      Dependencies: {}
+    Info_4:
+      Name: ui/res/pic/slider_handle.png.ab
+      Dependencies: {}
+    Info_5:
+      Name: ui/res/pic/universal_panel_40.png.ab
+      Dependencies: {}
+    Info_6:
+      Name: ui/res/sound/dayu.mp3.ab
+      Dependencies: {}
+    Info_7:
+      Name: ui/res/sound/ui_touch.wav.ab
+      Dependencies: {}
