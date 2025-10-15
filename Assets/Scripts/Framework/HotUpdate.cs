@@ -7,6 +7,8 @@ using System.IO;
 
 public class HotUpdate : MonoBehaviour
 {
+    byte[] m_ReadPathFileListData;
+    byte[] m_ServerFileListData;
     internal class DownFileInfo
     {
         public string url;
@@ -25,7 +27,7 @@ public class HotUpdate : MonoBehaviour
     {
         UnityWebRequest webRequest = UnityWebRequest.Get(info.url);
         yield return webRequest.SendWebRequest();
-        if(webRequest.isHttpError || webRequest.isNetworkError)
+        if(webRequest.result == UnityWebRequest.Result.ProtocolError || webRequest.result == UnityWebRequest.Result.ConnectionError)
         {
             Debug.LogError($"文件下载出错{info.url}");
             yield break;
@@ -58,7 +60,7 @@ public class HotUpdate : MonoBehaviour
     private List<DownFileInfo> GetFileList(string fileData,string path)
     {
         string content = fileData.Trim().Replace("\r", "");
-        string[] files = content.Split('|');
+        string[] files = content.Split('\n');
         List<DownFileInfo> downFileInfos =  new List<DownFileInfo>(files.Length);
         for(int i=0;i<files.Length;i++)
         {
@@ -69,6 +71,103 @@ public class HotUpdate : MonoBehaviour
             downFileInfos.Add(fileInfo);
         }
         return downFileInfos;
+    }
+
+    private void Start()
+    {
+        if(IsFirstInstall())
+        {
+            ReleaseResources();
+        }
+        else
+        {
+            CheckUpdate();
+        }
+    }
+
+    private bool IsFirstInstall()
+    {
+        //判断只读目录是否存在版本文件
+        bool isExistedReadPath = FileUtil.IsExisted(Path.Combine(PathUtil.ReadPath, AppConst.FileListName));
+        
+        //判断读写目录是否存在版本文件
+        bool isExistedReadWritePath = FileUtil.IsExisted(Path.Combine(PathUtil.ReadWritePath, AppConst.FileListName));
+
+        return isExistedReadPath && isExistedReadWritePath;
+    }
+
+    private void ReleaseResources()
+    {
+        string url = Path.Combine(PathUtil.ReadPath,AppConst.FileListName);
+        DownFileInfo info = new DownFileInfo();
+        info.url = url;
+        StartCoroutine(DownloadFile(info, OnDownloadReadPathFileListComplete));
+    }
+
+    private void OnDownloadReadPathFileListComplete(DownFileInfo file)
+    {
+        m_ReadPathFileListData = file.fileData.data;
+        List<DownFileInfo> infos = GetFileList(file.fileData.text,PathUtil.ReadPath);
+        StartCoroutine(DownloadFile(infos,OnReleaseFileComplete,OnReleaseAllFileComplete));
+    }
+
+    private void OnReleaseAllFileComplete()
+    {
+        FileUtil.WriteFile(Path.Combine(PathUtil.ReadWritePath, AppConst.FileListName), m_ReadPathFileListData);
+        CheckUpdate();
+    }
+
+    private void OnReleaseFileComplete(DownFileInfo file)
+    {
+        string writeFile = Path.Combine(PathUtil.ReadWritePath,file.fileName);
+        FileUtil.WriteFile(writeFile, file.fileData.data);
+    }
+
+    private void CheckUpdate()
+    {
+        string url = Path.Combine(AppConst.ResourceUrl, AppConst.FileListName);
+        DownFileInfo info = new DownFileInfo();
+        info.url = url;
+        StartCoroutine(DownloadFile(info, OnDownloadSeverFileListComplete));
+
+    }
+
+    private void OnDownloadSeverFileListComplete(DownFileInfo info)
+    {
+        m_ServerFileListData = info.fileData.data;
+        List<DownFileInfo> fileInfos = GetFileList(info.fileData.text, AppConst.ResourceUrl);
+        List<DownFileInfo> downListFiles = new List<DownFileInfo>();
+
+        for(int i=0;i<fileInfos.Count;i++)
+        {
+            string localFile = Path.Combine(PathUtil.ReadWritePath, fileInfos[i].fileName);
+            if(!FileUtil.IsExisted(localFile))
+            {
+                fileInfos[i].url = Path.Combine(AppConst.ResourceUrl,fileInfos[i].fileName);
+                downListFiles.Add(fileInfos[i]);
+            }
+        }
+        if(downListFiles.Count>0)
+        {
+            StartCoroutine(DownloadFile(fileInfos, OnUpdateFileComplete, OnUpdateAllFileComplete));
+        }
+    }
+
+    private void OnUpdateAllFileComplete()
+    {
+        FileUtil.WriteFile(Path.Combine(PathUtil.ReadWritePath, AppConst.FileListName), m_ServerFileListData);
+        EnterGame();
+    }
+
+    private void OnUpdateFileComplete(DownFileInfo info)
+    {
+
+        string writeFile = Path.Combine(PathUtil.ReadWritePath, info.fileName);
+        FileUtil.WriteFile(writeFile, info.fileData.data);
+    }
+    private void EnterGame()
+    {
+        throw new NotImplementedException();
     }
 
 }
