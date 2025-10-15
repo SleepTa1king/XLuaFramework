@@ -22,7 +22,7 @@ public class ResourceManager : MonoBehaviour
     /// <summary>
     /// 解析版本文件
     /// </summary>
-    private void ParseVersionFile()
+    public void ParseVersionFile()
     {
         //版本文件路径
         string url = Path.Combine(PathUtil.BundleResourcePath , AppConst.FileListName);
@@ -51,7 +51,7 @@ public class ResourceManager : MonoBehaviour
     IEnumerator LoadBundleAsync(string assetName,Action<Object> callback = null)
     {
         string bundleName = m_BundleInfos[assetName].BundleName;
-        string bundlePath = Path.Combine(PathUtil.BundleResourcePath, bundleName);
+        string bundlePath = Path.Combine(PathUtil.BundleResourcePath, bundleName).Replace("\\","/");
         List<string> dependencies = m_BundleInfos[assetName].Dependencies;
         if(dependencies != null && dependencies.Count>0)
         {
@@ -128,16 +128,4 @@ public class ResourceManager : MonoBehaviour
 
     }
 
-    public void Start()
-    {
-        ParseVersionFile();
-        LoadUI("TestUI",OnComplete);
-    }
-    private void OnComplete(Object obj)
-    {
-        GameObject go = Instantiate(obj) as GameObject;
-        go.transform.SetParent(this.transform);
-        go.SetActive(true);
-        go.transform.localPosition = Vector3.zero;
-    }
 }

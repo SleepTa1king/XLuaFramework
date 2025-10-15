@@ -10,6 +10,7 @@ public class GameStart : MonoBehaviour
     void Awake()
     {
         AppConst.GameMode = gameMode;
+        DontDestroyOnLoad(this);
     }
 
     // Update is called once per frame

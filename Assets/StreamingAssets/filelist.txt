@@ -1,8 +1,0 @@
-Assets/BuildResources/UI/Prefab/TestUI.prefab|ui/prefab/testui.prefab.ab|Assets/BuildResources/UI/Res/pic/background.png|Assets/BuildResources/UI/Res/pic/button_150.png
-Assets/BuildResources/UI/Res/pic/background.png|ui/res/pic/background.png.ab
-Assets/BuildResources/UI/Res/pic/button_150.png|ui/res/pic/button_150.png.ab
-Assets/BuildResources/UI/Res/pic/radio_100.png|ui/res/pic/radio_100.png.ab
-Assets/BuildResources/UI/Res/pic/slider_handle.png|ui/res/pic/slider_handle.png.ab
-Assets/BuildResources/UI/Res/pic/universal_panel_40.png|ui/res/pic/universal_panel_40.png.ab
-Assets/BuildResources/UI/Res/sound/dayu.mp3|ui/res/sound/dayu.mp3.ab
-Assets/BuildResources/UI/Res/sound/ui_touch.wav|ui/res/sound/ui_touch.wav.ab

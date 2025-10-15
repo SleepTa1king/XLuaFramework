@@ -31,7 +31,7 @@ public class FileUtil
         //文件夹路径
         string dir = path.Substring(0, path.LastIndexOf("/"));
         //若不存在则创建一个
-        if(Directory.Exists(dir))
+        if(!Directory.Exists(dir))
         {
             Directory.CreateDirectory(dir);
         }

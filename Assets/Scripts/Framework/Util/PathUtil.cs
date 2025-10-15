@@ -40,9 +40,9 @@ public class PathUtil
         { 
             if(AppConst.GameMode == GameMode.UpdateMode)
             {
-                return Application.persistentDataPath;
+                return ReadWritePath;
             }
-            return Application.streamingAssetsPath; 
+            return ReadPath; 
         }
     }
 

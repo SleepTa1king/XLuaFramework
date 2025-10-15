@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using System;
 using System.IO;
+using Object = UnityEngine.Object;
 
 public class HotUpdate : MonoBehaviour
 {
@@ -119,6 +120,7 @@ public class HotUpdate : MonoBehaviour
 
     private void OnReleaseFileComplete(DownFileInfo file)
     {
+        Debug.Log($"{nameof(OnReleaseFileComplete)} : {file.url}");
         string writeFile = Path.Combine(PathUtil.ReadWritePath,file.fileName);
         FileUtil.WriteFile(writeFile, file.fileData.data);
     }
@@ -151,6 +153,10 @@ public class HotUpdate : MonoBehaviour
         {
             StartCoroutine(DownloadFile(fileInfos, OnUpdateFileComplete, OnUpdateAllFileComplete));
         }
+        else
+        {
+            EnterGame();
+        }
     }
 
     private void OnUpdateAllFileComplete()
@@ -161,13 +167,22 @@ public class HotUpdate : MonoBehaviour
 
     private void OnUpdateFileComplete(DownFileInfo info)
     {
-
+        Debug.Log($"{nameof(OnUpdateFileComplete)} : {info.url}");
         string writeFile = Path.Combine(PathUtil.ReadWritePath, info.fileName);
         FileUtil.WriteFile(writeFile, info.fileData.data);
     }
     private void EnterGame()
     {
-        throw new NotImplementedException();
+        Manager.ResourceM.ParseVersionFile();
+        Manager.ResourceM.LoadUI("TestUI", OnComplete);
+    }
+
+    private void OnComplete(Object obj)
+    {
+        GameObject go = Instantiate(obj) as GameObject;
+        go.transform.SetParent(this.transform);
+        go.SetActive(true);
+        go.transform.localPosition = Vector3.zero;
     }
 
 }
